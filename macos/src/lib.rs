@@ -19,6 +19,12 @@ use objc2_app_kit::NSPasteboard;
 use objc2_foundation::{NSArray, NSString};
 use std::error::Error;
 use std::panic::{RefUnwindSafe, UnwindSafe};
+use objc::runtime::{Class, Object};
+use objc_foundation::{
+    INSArray, INSObject, INSString, NSArray, NSDictionary, NSObject, NSString,
+};
+use objc_id::{Id, Owned};
+use std::{error::Error, mem::transmute};
 
 pub struct Clipboard {
     pasteboard: Id<NSPasteboard>,
